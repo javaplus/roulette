@@ -415,24 +415,25 @@ class RouletteGame:
         is_winner = bet.is_winning_bet(result, color)
         
         if is_winner:
-            payout = bet.amount * bet.get_payout_ratio()
-            winnings = payout  # Total returned (including original bet)
+            payout = bet.amount * bet.get_payout_ratio()  # This is the profit/winnings
+            total_returned = bet.amount + payout  # Original bet + winnings
             print(f"🎉 WINNER! You won ${payout:.2f}!")
+            # Update bankroll: lose original bet, gain total returned amount
+            self.bankroll = self.bankroll - bet.amount + total_returned
+            self.total_won += total_returned
         else:
-            winnings = 0
+            payout = 0
+            total_returned = 0
             print(f"💔 Sorry, you lost ${bet.amount:.2f}")
+            # Update bankroll: just lose the original bet
+            self.bankroll -= bet.amount
         
-        # Update bankroll
-        self.bankroll -= bet.amount  # Subtract original bet
-        self.bankroll += winnings    # Add winnings
         self.total_wagered += bet.amount
-        if is_winner:
-            self.total_won += winnings
         self.spins += 1
         
         print(f"💰 New bankroll: ${self.bankroll:.2f}")
         
-        return is_winner, winnings
+        return is_winner, payout
     
     def display_bankroll(self):
         """Display current bankroll and statistics."""
