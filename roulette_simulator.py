@@ -464,17 +464,6 @@ class RouletteGame:
             if self.bankroll <= 0:
                 print("\n💸 You're out of money! Game over.")
                 break
-            
-            # Ask if player wants to continue
-            while True:
-                continue_game = input("\nContinue playing? (y/n): ").strip().lower()
-                if continue_game in ['y', 'yes']:
-                    break
-                elif continue_game in ['n', 'no']:
-                    print("Thanks for playing!")
-                    return
-                else:
-                    print("❌ Please enter 'y' or 'n'")
         
         print("\n🎮 FINAL RESULTS:")
         self.display_bankroll()
